@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #050508;
+  color: #f4f2ff;
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Deep black canvas with subtle dark-purple radial ambiance */
+.zentro-ambient-bg {
+  background:
+    radial-gradient(65% 45% at 50% 0%, rgba(124, 58, 237, 0.14) 0%, rgba(5, 5, 8, 0) 70%),
+    radial-gradient(45% 35% at 85% 88%, rgba(147, 51, 234, 0.08) 0%, rgba(5, 5, 8, 0) 70%),
+    #050508;
+}
+
+/* Custom slim purple scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.45);
+}
+
+@keyframes zentro-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zentro-pulse-glow {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes zentro-dot-bounce {
+  0%, 80%, 100% {
+    transform: scale(0.72);
+    opacity: 0.35;
+  }
+  40% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-zentro-in {
+  animation: zentro-fade-slide 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-zentro-glow {
+  animation: zentro-pulse-glow 2.8s ease-in-out infinite;
+}
+
+.zentro-dot-1 {
+  animation: zentro-dot-bounce 1.2s infinite ease-in-out 0s;
+}
+
+.zentro-dot-2 {
+  animation: zentro-dot-bounce 1.2s infinite ease-in-out 0.18s;
+}
+
+.zentro-dot-3 {
+  animation: zentro-dot-bounce 1.2s infinite ease-in-out 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-zentro-in,
+  .animate-zentro-glow,
+  .zentro-dot-1,
+  .zentro-dot-2,
+  .zentro-dot-3 {
+    animation: none;
+  }
+}

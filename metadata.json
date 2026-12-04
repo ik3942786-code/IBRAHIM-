@@ -1,0 +1,10 @@
+{
+  "name": "Remix ZENTRO AI",
+  "description": "ZENTRO AI — Your intelligence. Your world. A personal AI assistant supporting English, Urdu, and Roman Urdu.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
